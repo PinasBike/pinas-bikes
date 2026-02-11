@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Piñas Bike</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="topbar">
+  <h1>Piñas Bike</h1>
+  <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+</header>
+
+<!-- ===== Resumen ===== -->
+<section class="resumen">
+  <div class="resumen-card">👥 Clientes <strong id="totalClientes">0</strong></div>
+  <div class="resumen-card">⏳ Pendientes <strong id="pendientes">0</strong></div>
+  <div class="resumen-card">⚙️ En progreso <strong id="enprogreso">0</strong></div>
+  <div class="resumen-card">✅ Terminadas <strong id="terminadas">0</strong></div>
+  <div class="resumen-card">⚠️ Urgentes <strong id="urgentes">0</strong></div>
+</section>
+
+<!-- ===== Clientes ===== -->
+<section class="card">
+  <h2>Clientes</h2>
+
+  <div class="form-row">
+    <input id="nombreCliente" placeholder="Nombre del cliente">
+    <input id="telefonoCliente" placeholder="Teléfono">
+    <button type="button" onclick="registrarCliente()">Agregar</button>
+  </div>
+
+  <div id="listaClientes"></div>
+</section>
+
+<!-- ===== Nueva reparación ===== -->
+<section class="card">
+  <h2>Nueva reparación</h2>
+
+  <div class="form-row">
+    <select id="clienteSeleccion"></select>
+    <input id="descripcionReparacion" placeholder="Descripción de la reparación">
+    <select id="prioridadReparacion">
+      <option value="Normal">Normal</option>
+      <option value="Urgente">Urgente</option>
+    </select>
+    <button type="button" onclick="registrarReparacion()">Registrar</button>
+  </div>
+</section>
+
+<!-- ===== Kanban ===== -->
+<section class="kanban">
+  <div class="kanban-columns">
+
+    <div class="kanban-column" data-status="Pendiente">
+      <h3>⏳ Pendiente</h3>
+      <div class="kanban-list" id="pendienteList"></div>
+    </div>
+
+    <div class="kanban-column" data-status="En progreso">
+      <h3>⚙️ En progreso</h3>
+      <div class="kanban-list" id="enprogresoList"></div>
+    </div>
+
+    <div class="kanban-column" data-status="Terminada">
+      <h3>✅ Terminada</h3>
+      <div class="kanban-list" id="terminadaList"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== Backup ===== -->
+<section class="card">
+  <h2>Backup / Export</h2>
+  <button type="button" onclick="exportarDatos()">Exportar JSON 💾</button>
+  <button type="button" onclick="exportarImagenKanban()">Exportar imagen 📸</button>
+  <input type="file" id="importFile" onchange="importarDatos(event)">
+</section>
+
+<!-- ===== Toast ===== -->
+<div id="toast" class="toast"></div>
+
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- JS (SIEMPRE AL FINAL) -->
+<script src="index.js"></script>
+
+</body>
+</html>
